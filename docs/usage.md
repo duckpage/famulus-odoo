@@ -16,9 +16,3 @@ older versions included, nothing to install in Odoo. The agent works as an Odoo 
   sales managers are notified);
 - the **Odoo API** for other modules: `ctx.modules.get('odoo').ensureOdoo()` returns the facade
   (`res`, `crm`, `project`, `sale`, `mail`) or `null` while Odoo is unreachable.
-
-## Known gaps
-
-- Odoo events as triggers (a mention in the chatter, an assignment, a stage change) are not modules' triggers yet:
-  the core's *Actions* page still carries an older version of them.
-- Odoo's JSON-2 API alongside `/jsonrpc`.
