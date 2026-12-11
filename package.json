@@ -1,0 +1,33 @@
+{
+  "name": "@duckpage/famulus-odoo",
+  "version": "0.1.0",
+  "description": "Famulus module: Odoo through its standard external API (Community and Enterprise), with a CLI tool and a skill for the agent.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duckpage/famulus-odoo.git"
+  },
+  "homepage": "https://github.com/duckpage/famulus-odoo",
+  "author": "DuckPage di Olimpi e Rusu S.n.c.",
+  "keywords": ["famulus", "famulus-module", "odoo", "erp", "ai-agents"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "tools", "skills", "LICENSE", "README.md"],
+  "famulus": {
+    "module": "dist/index.js",
+    "skills": "skills",
+    "tools": "tools"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc"
+  },
+  "engines": { "node": ">=22" },
+  "peerDependencies": {
+    "@duckpage/famulus": ">=0.1.0"
+  },
+  "devDependencies": {
+    "@duckpage/famulus": "^0.1.0",
+    "@types/node": "^26.0.0",
+    "typescript": "^7.0.2"
+  }
+}
