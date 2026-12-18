@@ -9,19 +9,34 @@
   },
   "homepage": "https://github.com/duckpage/famulus-odoo",
   "author": "DuckPage di Olimpi e Rusu S.n.c.",
-  "keywords": ["famulus", "famulus-module", "odoo", "erp", "ai-agents"],
+  "keywords": [
+    "famulus",
+    "famulus-module",
+    "odoo",
+    "erp",
+    "ai-agents"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "tools", "skills", "LICENSE", "README.md"],
+  "files": [
+    "dist",
+    "tools",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
   "famulus": {
     "module": "dist/index.js",
     "skills": "skills",
     "tools": "tools"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc"
+    "build": "rm -rf dist && tsc",
+    "test": "node --test test/"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "peerDependencies": {
     "@duckpage/famulus": ">=0.3.0"
   },

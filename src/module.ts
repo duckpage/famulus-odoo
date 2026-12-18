@@ -1,8 +1,9 @@
 // Odoo module: a reconnecting connection (the agent recovers when Odoo comes back, no restart), the agent's env and the email hook.
 import * as fs from 'fs';
-import { BaseModule, logger, type ConfigTab, type ModuleContext } from '@duckpage/famulus';
+import { BaseModule, logger, type ModuleAction, type ModuleConfigSection, type ModuleContext } from '@duckpage/famulus';
 import { Odoo, OdooError, OdooUnavailableError, textToHtml } from './api';
 import { parseOdooConfig, rawOdooSection, type OdooConfig } from './api/config';
+import { ODOO_SCHEMA, checkOdoo } from './schema';
 
 function senderEmail(fromAddr: string): string {
   const m = (fromAddr || '').match(/<([^>]+)>/);
@@ -19,21 +20,20 @@ export class OdooModule extends BaseModule {
   description = 'Odoo (CRM, Projects, Sales, messages) through the standard external API: the agent acts as an Odoo user';
   readonly statusLabel = 'Odoo';
 
-  configTabs: ConfigTab[] = [{
-    id: 'odoo',
-    label: 'Odoo',
+  configSection: ModuleConfigSection = {
     section: 'odoo',
-    optional: true,
-    fields: [
-      { key: 'url', label: 'URL', placeholder: 'http://odoo:8069' },
-      { key: 'db', label: 'Database' },
-      { key: 'username', label: 'Username' },
-      { key: 'api_key', label: 'API key', type: 'password', helpText: 'Better: the ODOO_API_KEY environment variable.' },
-      { key: 'default_lang', label: 'Default language', default: 'en_US' },
-      { key: 'agent_role', label: 'Agent role', placeholder: 'e.g. AI operator' },
-      { key: 'crm_stage_unknown_sender', label: 'CRM stage for unknown senders', helpText: 'Set it to open a lead for emails from people who are not Odoo users (needs @duckpage/famulus-email).' },
-    ],
-  }];
+    title: 'Odoo',
+    description: 'The Odoo server the agent works on, as an Odoo user. Empty URL: off.',
+    schema: ODOO_SCHEMA,
+  };
+
+  actions: Record<string, ModuleAction> = {
+    check: {
+      title: 'Check the connection',
+      description: 'Logs in with the saved section and lists the CRM and project stages, for the stage settings',
+      run: (_input, { config }) => checkOdoo(config),
+    },
+  };
 
   private _config: OdooConfig | null = null;
   private _odoo: Odoo | null = null;

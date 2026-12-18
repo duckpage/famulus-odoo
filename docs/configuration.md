@@ -16,6 +16,11 @@ odoo:
   stage_failed: ""
 ```
 
+The section is described with JSON Schema (`configSection`): the CLI and the app edit it through the core's API
+(`PUT /api/v1/config/odoo`), validated, with the API key masked. The action `check`
+(`POST /api/v1/modules/odoo/actions/check`) logs in with the saved section and lists the CRM and project stages, to
+fill `crm_stage_unknown_sender` and `stage_*`.
+
 The module stays off while `odoo.url` is empty. The agent's sessions and `tools/odoo.mjs` get the credentials as
 `ODOO_URL`, `ODOO_DB`, `ODOO_USERNAME`, `ODOO_API_KEY` and the stages as `ODOO_STAGE_*`.
 

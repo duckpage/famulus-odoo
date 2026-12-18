@@ -11,7 +11,7 @@ In a Famulus project:
 npx famulus add @duckpage/famulus-odoo
 ```
 
-Then fill the `odoo:` section of the config (or the Odoo tab in `/config`) and restart:
+Then fill the `odoo:` section of the config (or edit it from the CLI or the app) and restart:
 
 ```yaml
 odoo:

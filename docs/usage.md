@@ -5,8 +5,8 @@ older versions included, nothing to install in Odoo. The agent works as an Odoo 
 
 ## What it adds
 
-- the **`odoo` module**: a connection that recovers by itself when Odoo comes back, a status item and a config tab
-  in the Web UI; a task that fails because Odoo is down is put back in the queue;
+- the **`odoo` module**: a connection that recovers by itself when Odoo comes back, its health in the core's status,
+  its config section described for the CLI and the app, and the `check` action; a task that fails because Odoo is down is put back in the queue;
 - **`tools/odoo.mjs`**, the CLI the agent runs to read and write Odoo (`auth`, `call`, `project-create`,
   `task-create`, `ensure-stages`), with the credentials in its environment (`ODOO_URL`, `ODOO_DB`,
   `ODOO_USERNAME`, `ODOO_API_KEY`, `ODOO_STAGE_*`);
